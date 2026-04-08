@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Mi App{% endblock %}
+
+{% block content %}
+<div class="py-5 text-center">
+  <h1 class="display-5 fw-bold">Bienvenido a MiApp</h1>
+  <p class="lead mb-4">Pequeña aplicación con registro, login y perfil usando Flask‑Login y SQLite.</p>
+
+  {% if current_user.is_authenticated %}
+    <p class="mb-3">Hola, <strong>{{ current_user.username }}</strong>. Podés ver tu perfil o cerrar sesión.</p>
+    <div class="d-flex justify-content-center gap-2">
+      <a class="btn btn-primary" href="{{ url_for('main.perfil') }}">Ver perfil</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('main.logout') }}">Cerrar sesión</a>
+    </div>
+  {% else %}
+    <p class="mb-3">Si ya tenés cuenta, iniciá sesión; si no, registrate para crear una.</p>
+    <div class="d-flex justify-content-center gap-2">
+      <a class="btn btn-primary" href="{{ url_for('main.login') }}">Iniciar sesión</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('main.registro') }}">Registrarse</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">¿Qué hace esta app?</h5>
+        <p class="card-text">Registro de usuarios, inicio de sesión con sesiones seguras, y una página de perfil protegida. Ideal para aprender a integrar Flask‑Login y migraciones con Flask‑Migrate.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

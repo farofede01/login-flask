@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Mi App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3">Iniciar sesión</h3>
+
+        <form id="loginForm" action="{{ url_for('main.login') }}" method="post" novalidate>
+          <input type="hidden" name="next" value="{{ next or '' }}">
+          <div class="mb-3">
+            <label for="username" class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+            <div class="invalid-feedback">Ingresá tu usuario.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+            <div class="invalid-feedback">Ingresá tu contraseña.</div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="remember" name="remember">
+            <label class="form-check-label" for="remember">Recordarme</label>
+          </div>
+
+          <div class="d-grid">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+          </div>
+        </form>
+
+        <hr class="my-3">
+        <p class="mb-0">¿No tenés cuenta? <a href="{{ url_for('main.registro') }}">Registrate</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  })();
+</script>
+{% endblock %}

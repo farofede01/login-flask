@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil - Mi App{% endblock %}
+
+{% block content %}
+<div class="card mx-auto" style="max-width:720px;">
+  <div class="card-body">
+    <h3 class="card-title">Perfil de {{ user.username }}</h3>
+    <p class="mb-1"><strong>ID:</strong> {{ user.id }}</p>
+    <p class="mb-1"><strong>Usuario:</strong> {{ user.username }}</p>
+    <p class="mb-0 text-muted"><small>Creado: {{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+    <hr>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.logout') }}">Cerrar sesión</a>
+  </div>
+</div>
+{% endblock %}
