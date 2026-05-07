@@ -1,47 +1,104 @@
-# Sistema de Login y Registro con Flask
+# 🔐 Sistema de Login y Registro con Flask
 
-Este proyecto implementa un sistema básico de autenticación de usuarios utilizando **Flask**, con soporte para registro, inicio de sesión y cierre de sesión. Incluye plantillas en español y está pensado como base para proyectos más grandes.
+Aplicación web desarrollada con Flask que implementa un sistema de autenticación de usuarios con registro, inicio de sesión y cierre de sesión.
 
----
-
-## 🚀 Características
-- Registro de nuevos usuarios con validación.
-- Inicio de sesión con verificación de credenciales.
-- Hashing de contraseñas para mayor seguridad.
-- Flash messages con Bootstrap para retroalimentación visual.
-- Plantillas en español (`login.html`, `register.html`, `base.html`).
-- Estructura modular y fácil de extender.
+El proyecto fue creado como práctica de backend y autenticación, siguiendo una estructura modular y escalable para futuros desarrollos.
 
 ---
 
-## 📂 Estructura del proyecto
+## 🚀 Demo Online
 
-project/ │── app.py │── requirements.txt │── templates/ │   ├── base.html │   ├── login.html │   └── register.html │── static/ │   └── style.css
+👉 https://login-flask-v402.onrender.com/
+
+### Usuario Demo
+
+```bash
+Email: demo@test.com
+Password: 123456
+```
+
+📸 Capturas
+
+## Login
+![Login](/static/img/login1.png)
+
+## Registro
+![Registro](/static/img/registro.png)
+
+✨ Características
+Registro de usuarios
+Inicio y cierre de sesión
+Hashing seguro de contraseñas con Flask-Bcrypt
+Validación de credenciales
+Flash messages con Bootstrap
+Templates reutilizables con Jinja2
+Estructura modular con Flask
+Interfaz responsive
+
+🛠 Tecnologías utilizadas
+Python
+Flask
+Flask-Login
+Flask-Bcrypt
+HTML5
+CSS3
+Bootstrap 5
+Jinja2
 
 
+📂 Estructura del proyecto
+login-flask/
+│
+├── app/
+│   ├── templates/
+│   │   ├── base.html
+│   │   ├── login.html
+│   │   └── register.html
+│   │
+│   └── static/
+│       └── style.css
+│
+├── requirements.txt
+├── run.py
+└── README.md
 
-## ⚙️ Instalación
-1. **Clonar el repositorio**:
-   ```bash
-   git clone https://github.com/farofede01/login-flask.git
-   cd login-flask
 
-2. **Crear entorno virtual e instalar dependencias**:
+⚙️ Instalación local
+1️⃣ Clonar repositorio
+    git clone https://github.com/farofede01/login-flask.git
+    cd login-flask
+2️⃣ Crear entorno virtual
     python -m venv venv
-    source venv/bin/activate   # Linux/Mac
-    venv\Scripts\activate      # Windows
+3️⃣ Activar entorno virtual
+    Windows
+    venv\Scripts\activate
+    Linux / Mac
+    source venv/bin/activate
+4️⃣ Instalar dependencias
     pip install -r requirements.txt
-
-3. **Ejecutar la aplicacion**:
-    Flask run
-
-🛠 **Roadmap-** 
-- [ ] Integrar base de datos SQLite/PostgreSQL.
-- [ ] Añadir recuperación de contraseña.
-- [ ] Mejorar la interfaz con Bootstrap Icons.
-- [ ] Implementar validaciones más robustas.
-- [ ] Desplegar en un servicio como Render/Heroku.
-
-📌 Estado: Este proyecto está en desarrollo. Se irá mejorando de manera incremental para mostrar evolución y buenas prácticas en Flask.
+5️⃣ Ejecutar aplicación
+    flask run
 
 
+🧠 Aprendizajes
+
+Durante este proyecto practiqué:
+
+autenticación de usuarios
+manejo de sesiones
+hashing de contraseñas
+estructura de aplicaciones Flask
+uso de Bootstrap para UI
+organización de templates
+
+🛣 Roadmap
+ Integrar base de datos SQLite/PostgreSQL
+ Recuperación de contraseña
+ Validaciones avanzadas
+ Deploy en producción
+ Mejoras visuales UI/UX
+
+👨‍💻 Autor
+Desarrollado por Federico Farola
+
+GitHub: https://github.com/farofede01
